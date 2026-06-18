@@ -1,0 +1,22 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Yandex Market Partner API",
+  "description": "Unofficial reference for the Yandex Market Partner API (api.partner.market.yandex.ru). Covers stores, catalog and cards, prices, stocks, promotions, bids, orders (FBS/DBS/FBY), returns and refunds, shipments, reports, reviews and questions, chats, warehouses, regions and delivery. Each method documents the HTTP verb, endpoint, required API-Key scopes, path/query parameters, request body and the success (2xx) response schema with JSON examples.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [],
+  "excludeFiles": [
+    "README.md"
+  ],
+  "rules": [
+    "Base URL is https://api.partner.market.yandex.ru. Always use the full path shown in each method, e.g. POST /v2/businesses/{businessId}/offer-mappings/update.",
+    "Authenticate with the Api-Key header: 'Api-Key: <token>'. OAuth tokens are also accepted via the Authorization header.",
+    "Each method lists the API-Key scopes that grant access; the token must have at least one of them.",
+    "Most identifiers are either businessId (cabinet-level) or campaignId (store-level). Pick the endpoint variant that matches the identifier you have.",
+    "Prefer cursor pagination with 'limit' + 'nextPageToken'; the 'page'/'pageSize' parameters are deprecated.",
+    "All error responses (400, 401, 403, 404, 420, 423, 500) share the same ApiErrorResponse body documented in docs/00-overview.md.",
+    "Reports and documents are generated asynchronously: call the */generate endpoint to get a reportId, then poll GET /v2/reports/info/{reportId} until the result is ready."
+  ],
+  "previousVersions": []
+}
